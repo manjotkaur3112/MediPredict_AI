@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: medipredict-ai-api
+    runtime: python
+    plan: free
+    buildCommand: apt-get update && apt-get install -y tesseract-ocr && pip install -r backend/requirements.txt
+    startCommand: gunicorn --chdir backend app:app --bind 0.0.0.0:$PORT
+    healthCheckPath: /health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.3
+      - key: CORS_ORIGINS
+        value: "*"        # replace with your frontend URL after deployment

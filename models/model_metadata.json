@@ -1,0 +1,249 @@
+{
+  "artifact": "model_pipeline.joblib",
+  "model_version": "1.0.0",
+  "trained_at": "2026-11-27T04:57:24+00:00",
+  "model_name": "Logistic Regression",
+  "sklearn_version": "1.9.1",
+  "python_version": "3.12.3",
+  "random_state": 42,
+  "task": "binary classification: probability of heart disease",
+  "positive_class": "heart_disease = 1 (raw target flipped, see notebook Section 7)",
+  "threshold": 0.3,
+  "feature_set": "raw, drop fbs/restecg/chol",
+  "input_features": [
+    "age",
+    "sex",
+    "cp",
+    "trestbps",
+    "chol",
+    "fbs",
+    "restecg",
+    "thalach",
+    "exang",
+    "oldpeak",
+    "slope",
+    "ca",
+    "thal"
+  ],
+  "dataset": {
+    "source": "Kaggle heart.csv (UCI Heart Disease)",
+    "rows_raw": 1025,
+    "duplicates_removed": 723,
+    "rows_clean": 302,
+    "disease_prevalence": 0.457,
+    "train_rows": 180,
+    "val_rows": 61,
+    "test_rows": 61
+  },
+  "test_metrics": {
+    "Accuracy": 0.8361,
+    "Precision": 0.7647,
+    "Recall": 0.9286,
+    "F1": 0.8387,
+    "ROC_AUC": 0.9069,
+    "PR_AUC": 0.8855,
+    "Brier": 0.1224
+  },
+  "test_metrics_at_0.5": {
+    "Accuracy": 0.8197,
+    "Precision": 0.84,
+    "Recall": 0.75,
+    "F1": 0.7925,
+    "ROC_AUC": 0.9069,
+    "PR_AUC": 0.8855,
+    "Brier": 0.1224
+  },
+  "test_ci_95": {
+    "ROC_AUC": [
+      0.8246,
+      0.9722
+    ],
+    "Accuracy": [
+      0.7377,
+      0.918
+    ],
+    "Recall": [
+      0.8124,
+      1.0
+    ],
+    "Precision": [
+      0.6111,
+      0.9062
+    ]
+  },
+  "cv_metrics": {
+    "accuracy_mean": 0.8573,
+    "precision_mean": 0.8691,
+    "recall_mean": 0.8152,
+    "f1_mean": 0.8391,
+    "roc_auc_mean": 0.9126,
+    "pr_auc_mean": 0.9158,
+    "accuracy_std": 0.0603,
+    "precision_std": 0.0784,
+    "recall_std": 0.0787,
+    "f1_std": 0.0666,
+    "roc_auc_std": 0.0443,
+    "pr_auc_std": 0.0447
+  },
+  "best_params": {
+    "C": 0.3,
+    "penalty": "l2"
+  },
+  "comparison": [
+    {
+      "model": "Soft Voting",
+      "cv_roc_auc": 0.9194,
+      "cv_std": 0.0395,
+      "cv_recall": 0.7909,
+      "cv_f1": 0.8294
+    },
+    {
+      "model": "Stacking",
+      "cv_roc_auc": 0.9194,
+      "cv_std": 0.0392,
+      "cv_recall": 0.797,
+      "cv_f1": 0.8282
+    },
+    {
+      "model": "Random Forest",
+      "cv_roc_auc": 0.9179,
+      "cv_std": 0.0388,
+      "cv_recall": 0.7909,
+      "cv_f1": 0.819
+    },
+    {
+      "model": "Gradient Boosting",
+      "cv_roc_auc": 0.9136,
+      "cv_std": 0.0377,
+      "cv_recall": 0.7848,
+      "cv_f1": 0.8237
+    },
+    {
+      "model": "Logistic Regression",
+      "cv_roc_auc": 0.9126,
+      "cv_std": 0.0443,
+      "cv_recall": 0.8152,
+      "cv_f1": 0.8391
+    },
+    {
+      "model": "AdaBoost",
+      "cv_roc_auc": 0.9121,
+      "cv_std": 0.0405,
+      "cv_recall": 0.797,
+      "cv_f1": 0.8255
+    },
+    {
+      "model": "LightGBM",
+      "cv_roc_auc": 0.9114,
+      "cv_std": 0.0408,
+      "cv_recall": 0.7606,
+      "cv_f1": 0.7994
+    },
+    {
+      "model": "XGBoost",
+      "cv_roc_auc": 0.9112,
+      "cv_std": 0.0381,
+      "cv_recall": 0.7667,
+      "cv_f1": 0.8051
+    },
+    {
+      "model": "KNN",
+      "cv_roc_auc": 0.9105,
+      "cv_std": 0.0428,
+      "cv_recall": 0.7939,
+      "cv_f1": 0.8327
+    },
+    {
+      "model": "SVM (RBF)",
+      "cv_roc_auc": 0.9105,
+      "cv_std": 0.0446,
+      "cv_recall": 0.7879,
+      "cv_f1": 0.8252
+    },
+    {
+      "model": "Naive Bayes",
+      "cv_roc_auc": 0.8839,
+      "cv_std": 0.0495,
+      "cv_recall": 0.8303,
+      "cv_f1": 0.8273
+    },
+    {
+      "model": "Decision Tree",
+      "cv_roc_auc": 0.8666,
+      "cv_std": 0.0434,
+      "cv_recall": 0.7242,
+      "cv_f1": 0.7901
+    }
+  ],
+  "top_features": [
+    {
+      "feature": "ca",
+      "importance": 0.0751
+    },
+    {
+      "feature": "thal",
+      "importance": 0.0529
+    },
+    {
+      "feature": "cp",
+      "importance": 0.0371
+    },
+    {
+      "feature": "sex",
+      "importance": 0.0102
+    },
+    {
+      "feature": "oldpeak",
+      "importance": 0.0087
+    },
+    {
+      "feature": "exang",
+      "importance": 0.0076
+    },
+    {
+      "feature": "slope",
+      "importance": 0.0066
+    },
+    {
+      "feature": "trestbps",
+      "importance": 0.0035
+    }
+  ],
+  "reference": {
+    "age": 55.0,
+    "sex": 1.0,
+    "cp": 0.0,
+    "trestbps": 130.0,
+    "chol": 239.0,
+    "fbs": 0.0,
+    "restecg": 0.0,
+    "thalach": 153.0,
+    "exang": 0.0,
+    "oldpeak": 0.8,
+    "slope": 1.0,
+    "ca": 0.0,
+    "thal": 2.0
+  },
+  "feature_ranges": {
+    "age": [
+      29.0,
+      77.0
+    ],
+    "trestbps": [
+      94.0,
+      200.0
+    ],
+    "chol": [
+      126.0,
+      564.0
+    ],
+    "thalach": [
+      71.0,
+      202.0
+    ],
+    "oldpeak": [
+      0.0,
+      6.2
+    ]
+  }
+}

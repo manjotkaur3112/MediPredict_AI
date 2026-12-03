@@ -1,0 +1,107 @@
+.tools-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}
+.tool-panel{min-width:0}
+.tool-panel .panel-head{margin-bottom:20px}
+.upload-box{min-height:145px;border:1px dashed #9db8c8;border-radius:12px;background:#f8fbfd;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;cursor:pointer;text-align:center;padding:18px}
+.upload-box>span{width:36px;height:36px;border-radius:11px;background:#e4f7f3;color:#159c8c;display:grid;place-items:center;font-size:20px}
+.upload-box b{font-size:12px;color:#40566e}
+.upload-box small{font-size:10px;color:#8596a7;word-break:break-word}
+#report-form>.primary{width:100%;margin-top:12px}
+.tool-status{min-height:34px;color:var(--muted);font-size:11px;line-height:1.55}
+.chat-panel{display:flex;flex-direction:column}
+.chat-messages{height:250px;overflow:auto;background:#f7f9fc;border:1px solid var(--border);border-radius:11px;padding:12px;display:flex;flex-direction:column;gap:9px}
+.chat-message{max-width:90%;font-size:11px;line-height:1.6;border-radius:11px;padding:10px 12px;margin:0}
+.assistant-message{align-self:flex-start;background:#fff;border:1px solid var(--border);color:var(--text)}
+.user-message{align-self:flex-end;background:#e5f7f4;color:#176d67}
+.chat-form{display:flex;gap:8px;margin-top:12px}
+.chat-form input{flex:1;min-width:0;border:1px solid var(--border);border-radius:9px;background:var(--surface);padding:11px;font:12px 'DM Sans';color:var(--text)}
+.chat-report-upload{display:flex;align-items:center;flex-wrap:wrap;gap:7px;margin-bottom:10px}
+.chat-report-upload button{padding:8px 10px;font-size:10px;white-space:nowrap}
+.chat-report-status{flex:1 1 100%;font-size:9px;line-height:1.5;color:var(--muted)}
+.chat-report-upload button[hidden]{display:none}
+.chat-disclaimer{margin-top:9px;color:var(--muted);font-size:10px;line-height:1.5}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.report-actions{display:flex;gap:8px;margin-top:17px}
+.report-actions button{flex:1;font-size:10px;padding:10px 8px}
+.upload-box.drag-active{border-color:var(--teal);background:#e8faf6}
+.selected-report-preview{display:block;width:100%;max-height:230px;object-fit:contain;background:#f2f5f8;border:1px solid var(--border);border-radius:10px;margin-top:10px}
+.selected-report-preview[hidden]{display:none}
+.report-sheet{padding:2px}
+.report-header{display:flex;justify-content:space-between;align-items:start;gap:18px;padding-bottom:18px;border-bottom:1px solid var(--border)}
+.report-header h2{font-size:21px;margin:8px 0 4px}
+.report-header p,.report-muted{font-size:10px;color:var(--muted);line-height:1.6;margin:0}
+.report-kicker{font-size:9px;letter-spacing:1px;color:#178e82;font-weight:800}
+.report-header .result-badge{white-space:nowrap;margin:5px 0}
+.risk-summary{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(140px,.7fr);gap:18px;align-items:center;margin-top:17px;padding:18px;border:1px solid var(--border);border-radius:13px;background:#f8fbfd}
+.risk-summary h3{font-size:17px;margin:8px 0}
+.risk-summary-copy>p{font-size:11px;color:var(--muted);line-height:1.65;margin:0}
+.risk-summary .result-badge{margin:12px 0 0}
+.risk-low{--risk-color:#23af84}
+.risk-moderate{--risk-color:#d29a32}
+.risk-high{--risk-color:#d65b63}
+.risk-gauge-wrap{display:grid;justify-items:center;gap:5px;text-align:center}
+.risk-gauge{width:112px;height:112px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--risk-color) 0 var(--risk-progress),#e8eef3 var(--risk-progress) 100%);position:relative}
+.risk-gauge:before{content:'';position:absolute;inset:9px;border-radius:50%;background:var(--surface)}
+.risk-gauge>span{position:relative;font:800 25px Manrope;color:var(--risk-color)}
+.risk-gauge small{font-size:12px}
+.risk-gauge-wrap>b{font-size:9px;letter-spacing:.7px;color:var(--risk-color)}
+.risk-gauge-wrap>small{font-size:9px;color:var(--muted)}
+.report-section{margin-top:19px;padding:16px;border:1px solid var(--border);border-radius:12px;background:var(--surface)}
+.report-section-heading{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.report-section-heading h3{font-size:13px;margin:0}
+.report-section-heading small{display:block;color:var(--muted);font-size:9px;margin-top:4px}
+.insight-icon,.recommendation-icon{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;flex:none;background:#e5f7f4;color:#159c8c;font-weight:800}
+.insight-card{background:#f5fbfa;border-color:#d5eee9}
+.insight-card>p{font-size:11px;line-height:1.7;margin:8px 0;color:var(--text)}
+.insight-card>p.report-muted{font-size:9px;color:var(--muted)}
+.patient-vitals{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:12px}
+.patient-vitals>div{display:grid;gap:4px;padding:10px;border:1px solid var(--border);border-radius:9px;background:var(--surface)}
+.patient-vitals span{font-size:9px;color:var(--muted)}
+.patient-vitals b{font-size:11px;color:var(--text)}
+.impact-chart{display:grid;gap:12px}
+.impact-row{display:grid;gap:5px}
+.impact-label{display:flex;justify-content:space-between;gap:10px;font-size:10px}
+.impact-label>b{color:var(--text)}
+.impact-label>span{color:var(--muted);text-align:right}
+.impact-track{height:8px;background:#edf1f5;border-radius:99px;overflow:hidden}
+.impact-track i{height:100%;display:block;border-radius:inherit}
+.impact-up{background:#dd7379}
+.impact-down{background:#34ad91}
+.impact-legend{display:flex;flex-wrap:wrap;gap:14px;margin-top:13px;color:var(--muted);font-size:9px}
+.impact-legend span{display:flex;align-items:center;gap:5px}
+.impact-legend i{width:8px;height:8px;border-radius:50%}
+.legend-up{background:#dd7379}
+.legend-down{background:#34ad91}
+.recommendation-card{background:#f5fbf8;border-color:#d9eee2}
+.recommendation-icon{background:#e0f3e8;color:#288252}
+.recommendation-card ul{margin:0;padding-left:18px;display:grid;gap:8px}
+.recommendation-card li{font-size:10px;line-height:1.55;color:var(--text);padding-left:2px}
+.report-input-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 14px}
+.report-input{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid var(--border);font-size:9px}
+.report-input span{color:var(--muted)}
+.report-input b{color:var(--text)}
+.report-disclaimer{margin-top:16px;padding:12px;border-left:3px solid #d5a548;background:#fff9eb}
+.report-disclaimer b{font-size:10px;color:#946a20}
+.report-disclaimer p{font-size:9px;line-height:1.6;color:#806e4a;margin:5px 0 0}
+body.dark .upload-box,body.dark .chat-messages{background:#102034;border-color:#2b4057}
+body.dark .upload-box b{color:#dbe7f3}
+body.dark .assistant-message{background:#192c42;color:#e4edf6}
+body.dark .upload-box.drag-active{background:#123a38}
+body.dark .risk-summary{background:#102034}
+body.dark .risk-gauge{background:conic-gradient(var(--risk-color) 0 var(--risk-progress),#293c50 var(--risk-progress) 100%)}
+body.dark .risk-gauge:before{background:var(--surface)}
+body.dark .insight-card{background:#132d36;border-color:#294a4d}
+body.dark .recommendation-card{background:#172d2a;border-color:#29463e}
+body.dark .report-disclaimer{background:#332d20}
+body.dark .report-disclaimer b{color:#e2bd6a}
+body.dark .report-disclaimer p{color:#c6b58c}
+@media(max-width:900px){.tools-grid{grid-template-columns:1fr}}
+@media(max-width:700px){.nav-link{font-size:9px}.report-actions{flex-direction:column}.report-header{flex-direction:column}.risk-summary{grid-template-columns:1fr}.risk-gauge-wrap{grid-row:1}.report-input-grid,.patient-vitals{grid-template-columns:1fr}}
+@media print{
+  body.printing-report *{visibility:hidden!important}
+  body.printing-report #result-panel,body.printing-report #result-panel *{visibility:visible!important}
+  body.printing-report #predict-view .form-layout{display:block}
+  body.printing-report #result-panel{position:static;width:100%;max-width:none;min-height:0;border:0;box-shadow:none;padding:0}
+  body.printing-report .result-content{padding:10px 16px}
+  body.printing-report .report-actions{display:none}
+  body.printing-report .report-section,body.printing-report .risk-summary{break-inside:avoid}
+}
