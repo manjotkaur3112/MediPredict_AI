@@ -9,7 +9,7 @@ import sys
 from pathlib import Path
 
 import joblib
-from flask import Flask, jsonify, send_from_directory
+from flask import Flask, send_from_directory
 from flask_cors import CORS
 
 BASE_DIR = Path(__file__).resolve().parent
@@ -20,18 +20,35 @@ from routes.api import api                    # noqa: E402
 def create_app():
     frontend_dir = Path(__file__).resolve().parent.parent / "frontend"
     app = Flask(__name__)
-    app.config["MAX_CONTENT_LENGTH"] = 10 * 1024 * 1024
     root = BASE_DIR.parent
     model_path = Path(os.getenv("MODEL_PATH", root / "models" / "model_pipeline.joblib"))
-    meta_path = Path(os.getenv("METADATA_PATH", root / "models" / "model_metadata.json"))
-    app.config["MODEL"] = joblib.load(model_path)             # loaded ONCE at start-up, never retrained
-    app.config["META"] = json.loads(meta_path.read_text()) if meta_path.exists() else {}
+    bundle_path = Path(os.getenv("MODEL_BUNDLE_PATH", root / "models" / "model_bundle.joblib"))
+    default_meta_path = root / "models" / "model_selection_metadata.json"
+    if not default_meta_path.exists():
+        default_meta_path = root / "models" / "model_metadata.json"
+    meta_path = Path(os.getenv("METADATA_PATH", default_meta_path))
+    if bundle_path.exists() and "MODEL_PATH" not in os.environ:
+        models = joblib.load(bundle_path)
+        if not isinstance(models, dict) or not models:
+            raise ValueError(f"Model bundle must contain a non-empty model mapping: {bundle_path}")
+    else:
+        models = {"logistic_regression": joblib.load(model_path)}
+    meta = json.loads(meta_path.read_text()) if meta_path.exists() else {}
+    model_details = meta.get("models", {})
+    if isinstance(model_details, list):
+        model_details = {item["id"]: item for item in model_details}
+    if not isinstance(model_details, dict):
+        model_details = {}
+    default_model_id = meta.get("default_model_id")
+    if default_model_id not in models:
+        default_model_id = next(iter(models))
+    app.config["MODELS"] = models
+    app.config["DEFAULT_MODEL_ID"] = default_model_id
+    app.config["MODEL"] = models[default_model_id]
+    app.config["MODEL_DETAILS"] = model_details
+    app.config["META"] = meta
     CORS(app, origins=os.getenv("CORS_ORIGINS", "*").split(","))
     app.register_blueprint(api)
-
-    @app.errorhandler(413)
-    def report_too_large(_error):
-        return jsonify(error="Uploaded reports must be 10 MB or smaller."), 413
 
     @app.get("/")
     def frontend_home():

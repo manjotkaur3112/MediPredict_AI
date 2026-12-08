@@ -1,30 +1,3 @@
-.tools-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}
-.tool-panel{min-width:0}
-.tool-panel .panel-head{margin-bottom:20px}
-.upload-box{min-height:145px;border:1px dashed #9db8c8;border-radius:12px;background:#f8fbfd;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;cursor:pointer;text-align:center;padding:18px}
-.upload-box>span{width:36px;height:36px;border-radius:11px;background:#e4f7f3;color:#159c8c;display:grid;place-items:center;font-size:20px}
-.upload-box b{font-size:12px;color:#40566e}
-.upload-box small{font-size:10px;color:#8596a7;word-break:break-word}
-#report-form>.primary{width:100%;margin-top:12px}
-.tool-status{min-height:34px;color:var(--muted);font-size:11px;line-height:1.55}
-.chat-panel{display:flex;flex-direction:column}
-.chat-messages{height:250px;overflow:auto;background:#f7f9fc;border:1px solid var(--border);border-radius:11px;padding:12px;display:flex;flex-direction:column;gap:9px}
-.chat-message{max-width:90%;font-size:11px;line-height:1.6;border-radius:11px;padding:10px 12px;margin:0}
-.assistant-message{align-self:flex-start;background:#fff;border:1px solid var(--border);color:var(--text)}
-.user-message{align-self:flex-end;background:#e5f7f4;color:#176d67}
-.chat-form{display:flex;gap:8px;margin-top:12px}
-.chat-form input{flex:1;min-width:0;border:1px solid var(--border);border-radius:9px;background:var(--surface);padding:11px;font:12px 'DM Sans';color:var(--text)}
-.chat-report-upload{display:flex;align-items:center;flex-wrap:wrap;gap:7px;margin-bottom:10px}
-.chat-report-upload button{padding:8px 10px;font-size:10px;white-space:nowrap}
-.chat-report-status{flex:1 1 100%;font-size:9px;line-height:1.5;color:var(--muted)}
-.chat-report-upload button[hidden]{display:none}
-.chat-disclaimer{margin-top:9px;color:var(--muted);font-size:10px;line-height:1.5}
-.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
-.report-actions{display:flex;gap:8px;margin-top:17px}
-.report-actions button{flex:1;font-size:10px;padding:10px 8px}
-.upload-box.drag-active{border-color:var(--teal);background:#e8faf6}
-.selected-report-preview{display:block;width:100%;max-height:230px;object-fit:contain;background:#f2f5f8;border:1px solid var(--border);border-radius:10px;margin-top:10px}
-.selected-report-preview[hidden]{display:none}
 .report-sheet{padding:2px}
 .report-header{display:flex;justify-content:space-between;align-items:start;gap:18px;padding-bottom:18px;border-bottom:1px solid var(--border)}
 .report-header h2{font-size:21px;margin:8px 0 4px}
@@ -82,10 +55,6 @@
 .report-disclaimer{margin-top:16px;padding:12px;border-left:3px solid #d5a548;background:#fff9eb}
 .report-disclaimer b{font-size:10px;color:#946a20}
 .report-disclaimer p{font-size:9px;line-height:1.6;color:#806e4a;margin:5px 0 0}
-body.dark .upload-box,body.dark .chat-messages{background:#102034;border-color:#2b4057}
-body.dark .upload-box b{color:#dbe7f3}
-body.dark .assistant-message{background:#192c42;color:#e4edf6}
-body.dark .upload-box.drag-active{background:#123a38}
 body.dark .risk-summary{background:#102034}
 body.dark .risk-gauge{background:conic-gradient(var(--risk-color) 0 var(--risk-progress),#293c50 var(--risk-progress) 100%)}
 body.dark .risk-gauge:before{background:var(--surface)}
@@ -94,14 +63,26 @@ body.dark .recommendation-card{background:#172d2a;border-color:#29463e}
 body.dark .report-disclaimer{background:#332d20}
 body.dark .report-disclaimer b{color:#e2bd6a}
 body.dark .report-disclaimer p{color:#c6b58c}
-@media(max-width:900px){.tools-grid{grid-template-columns:1fr}}
-@media(max-width:700px){.nav-link{font-size:9px}.report-actions{flex-direction:column}.report-header{flex-direction:column}.risk-summary{grid-template-columns:1fr}.risk-gauge-wrap{grid-row:1}.report-input-grid,.patient-vitals{grid-template-columns:1fr}}
-@media print{
-  body.printing-report *{visibility:hidden!important}
-  body.printing-report #result-panel,body.printing-report #result-panel *{visibility:visible!important}
-  body.printing-report #predict-view .form-layout{display:block}
-  body.printing-report #result-panel{position:static;width:100%;max-width:none;min-height:0;border:0;box-shadow:none;padding:0}
-  body.printing-report .result-content{padding:10px 16px}
-  body.printing-report .report-actions{display:none}
-  body.printing-report .report-section,body.printing-report .risk-summary{break-inside:avoid}
-}
+@media(max-width:700px){.nav-link{font-size:9px}.report-header{flex-direction:column}.risk-summary{grid-template-columns:1fr}.risk-gauge-wrap{grid-row:1}.report-input-grid,.patient-vitals{grid-template-columns:1fr}}
+.model-choice{padding:14px 15px;margin-bottom:20px;border:1px solid var(--border);border-radius:11px;background:#f8fbfd}
+.model-choice label{display:block;margin-bottom:7px;font-size:11px;font-weight:700;color:#52677c}
+.model-choice select{width:100%;border:1px solid #dfe7ef;border-radius:8px;background:var(--surface);padding:11px 10px;font:12px 'DM Sans';color:var(--text)}
+.model-choice p{margin:8px 0 0;color:var(--muted);font-size:10px;line-height:1.5}
+.model-metric-row{display:flex;flex-wrap:wrap;gap:8px}
+.model-metric-row span{flex:1 1 80px;padding:9px;border-radius:8px;background:#f5f8fb;color:var(--muted);font-size:9px}
+.model-metric-row b{display:block;margin-top:4px;color:var(--text);font-size:13px}
+body.dark .model-choice{background:#102034}
+body.dark .model-choice label{color:#dbe7f3}
+body.dark .model-choice select{background:#102034;border-color:#2b4057;color:#e4edf6}
+body.dark .model-metric-row span{background:#192c42}
+.comparison-panel{margin-bottom:24px}
+.comparison-table-wrap{max-width:100%;overflow-x:auto;margin-top:18px}
+.comparison-table{width:100%;border-collapse:collapse;min-width:620px}
+.comparison-table th,.comparison-table td{padding:12px 10px;border-bottom:1px solid var(--border);text-align:left;font-size:11px}
+.comparison-table th{color:var(--muted);font-weight:700;background:#f8fbfd}
+.comparison-table td:first-child{font-weight:700;color:var(--text)}
+.compare-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.compare-status{min-height:20px;color:var(--muted);font-size:11px;line-height:1.6;margin:13px 0}
+.prediction-comparison{margin:8px 0 20px}
+body.dark .comparison-table th{background:#102034}
+@media(max-width:600px){.compare-actions{flex-direction:column}.compare-actions button{width:100%}}

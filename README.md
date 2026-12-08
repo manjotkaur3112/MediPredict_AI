@@ -1,78 +1,45 @@
 # MediPredict AI — Flask + HTML/CSS/JavaScript
 
-Professional heart-risk prediction educational prototype. The project is organized into two main folders: `frontend` (plain HTML, CSS and JavaScript) and `backend` (Flask API and model inference). No Node.js or React/Vite is required.
-
-## Project structure
-
-```text
-MediPredict_AI/
-├── frontend/
-│   ├── index.html       # Dashboard, assessment, about views
-│   ├── style.css        # Responsive professional UI + theme styles
-│   └── script.js        # Navigation, form, API calls, result UI, export
-├── backend/
-│   ├── app.py           # Flask app; serves frontend and API
-│   ├── routes/
-│   │   └── api.py       # /health, /model-info, /predict
-│   ├── heart_features.py
-│   ├── test_api.py
-│   └── requirements.txt
-├── models/
-│   ├── model_pipeline.joblib
-│   └── model_metadata.json
-├── dataset/heart.csv
-├── notebooks/final_ml_project.ipynb
-├── report/
-└── requirements.txt
-```
+Educational heart-risk prediction prototype. Flask serves the plain HTML/CSS/JavaScript frontend and scikit-learn API.
 
 ## Run locally (Windows)
 
-1. Install Python 3.10–3.12.
-2. Open terminal inside the `MediPredict_AI` root folder.
-3. Create and activate virtual environment:
+1. Install Python 3.10–3.12 and open a terminal in the project root.
+2. Create and activate a virtual environment:
 
-```powershell
-python -m venv .venv
-.venv\Scripts\activate
-```
+   ```powershell
+   python -m venv .venv
+   .venv\Scripts\activate
+   ```
 
-4. Install requirements:
+3. Install application and notebook dependencies:
 
-```powershell
-pip install -r requirements.txt
-```
+   ```powershell
+   pip install -r requirements.txt
+   ```
 
-5. Start Flask:
+4. Start Flask and open `http://127.0.0.1:5000`:
 
-```powershell
-python backend/app.py
-```
+   ```powershell
+   python backend/app.py
+   ```
 
-6. Open `http://127.0.0.1:5000` in a browser. Flask serves the HTML/CSS/JS frontend and model API together.
+## Model training
 
-## API endpoints
+Run all cells in `notebooks/train.ipynb` from the project root to train Logistic Regression, Decision Tree, and Random Forest. The notebook saves their pipelines in `models/model_bundle.joblib` and test metrics/references in `models/model_selection_metadata.json`. Restart Flask after training to load the updated artifacts. The default model is the highest ROC-AUC model on the notebook's held-out test split.
+
+## API
 
 - `GET /health` — server/model health
-- `GET /model-info` — model metadata and metrics
-- `POST /predict` — prediction from the 13 input features
-- `POST /extract-report` — extract labeled numeric measurements from an uploaded report (`report` form field)
+- `GET /model-info` — available models and held-out metrics
+- `POST /predict` — prediction for 13 input features; optional `model_id` selects `logistic_regression`, `decision_tree`, or `random_forest`
+- `POST /compare` — predictions from all trained models for the same 13 features
 
-## Frontend capabilities
+## Frontend
 
-- Overview dashboard and model metric snapshot
-- Patient parameter form with completion progress
-- Demo profile quick-fill
-- Probability display and risk band visualization
-- Feature influence explanation from backend
-- Export prediction as JSON
-- Upload PDF, TXT, CSV, JSON, or image reports to extract supported labeled measurements
-- Print a prediction summary or save it as PDF from the browser
-- Report-aware chatbot for questions about extracted measurements, plus offline help for app usage
-- Responsive mobile layout and dark theme toggle
-
-Report extraction accepts text-based PDFs and labeled numeric values; scanned PDFs may not be readable. PNG, JPG, TIFF, BMP, and WEBP images are OCR-processed with Tesseract. Install Tesseract OCR on the host; on Windows, install it with `winget install --id UB-Mannheim.TesseractOCR -e`. The backend auto-detects the standard `Program Files` install location. If installed elsewhere, set `TESSERACT_CMD` to the executable path (for example, `C:\Program Files\Tesseract-OCR\tesseract.exe`). Restart Flask after installing or changing this setting. Extracted values are checked against supported input ranges, but must be reviewed by the user before prediction. Uploads are limited to 10 MB and images to 25 megapixels, and files are not saved to a patient database. The generated report summarizes entered patient measurements and model feature influences, with questions for a clinician to discuss; it does not diagnose or prescribe. The chatbot can answer questions about extracted numeric report fields using rule-based responses in the browser session; it does not provide medical advice or prescriptions.
-
-## Important
+- Overview dashboard and model performance snapshot
+- Risk assessment form with model selection and matching prediction results
+- Model comparison page for held-out metrics and current-input estimates across models
+- Demo profile quick-fill, feature influence explanation, responsive layout, and dark theme
 
 This is an educational prototype, not a medical device or diagnostic service. Its output must not be used as a substitute for qualified medical advice, diagnosis, or treatment.
