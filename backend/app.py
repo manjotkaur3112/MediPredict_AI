@@ -3,6 +3,10 @@
 Run locally:  python backend/app.py          (PORT env var optional, default 5000)
 Production :  gunicorn --chdir backend app:app
 """
+
+from flask import Flask
+
+app = Flask(__name__)
 import json
 import os
 import sys
